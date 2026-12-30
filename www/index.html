@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>L Chat</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+html,body{height:100%}
+body{color:#f4f4f6;background:#121118 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23302d4a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 8l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1zM62 12a11 11 0 1 0 12 15 9 9 0 0 1-12-15zM42 40c-4-7-14-2-8 5l8 8 8-8c6-7-4-12-8-5zM12 56v18h11M58 60h20v13H67l-6 6v-6h-3zM38 16h8M42 12v8'/%3E%3C/svg%3E")}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;text-align:center;padding:48px 16px 32px}
+.screen.on{display:flex}
+h1{font-weight:500;font-size:28px}
+.muted{color:#b8b8c4;margin-top:8px}
+input{width:100%;max-width:320px;padding:14px;margin-top:20px;border-radius:12px;border:1px solid #3a3656;background:#1d1b28;color:#fff;font-size:16px}
+button{border:0;cursor:pointer;color:#fff;background:#534ab7;font-size:15px}
+.wide{width:100%;max-width:320px;padding:14px;border-radius:12px;margin-top:12px}
+.avatar{width:120px;height:120px;border-radius:50%;background:#2c2852;color:#afa9ec;display:flex;align-items:center;justify-content:center;font-size:52px;margin:32px 0 16px;flex:none}
+.bar{margin-top:auto;display:flex;justify-content:center;gap:18px;width:100%;z-index:2}
+.round{width:68px;height:68px;border-radius:50%;background:#2a2a32;font-size:12px}
+.green{background:#1d9e75}.red{background:#e24b4a}.white{background:#fff;color:#111}
+.off{background:#fff;color:#111}
+#remote{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+#local{position:fixed;right:14px;bottom:130px;width:100px;height:140px;object-fit:cover;border-radius:14px;display:none;z-index:1;transform:scaleX(-1)}
+#call{z-index:1}
+#call.video #remote{opacity:1}
+#call.video .avatar{visibility:hidden}
+#call.video h1,#call.video .muted{position:relative;z-index:1;text-shadow:0 1px 4px #000}
+</style>
+</head>
+<body>
+<div class="screen" id="login">
+  <h1>L Chat</h1>
+  <p class="muted">Kode rahasia harus sama di kedua HP</p>
+  <input id="code" type="password" placeholder="Kode rahasia (min. 12 karakter)">
+  <input id="me" placeholder="Nama kamu">
+  <input id="friend" placeholder="Nama teman">
+  <p class="muted">Pilih beda di tiap HP</p>
+  <button class="wide" data-slot="a">Saya HP 1</button>
+  <button class="wide" data-slot="b">Saya HP 2</button>
+</div>
+
+<div class="screen" id="home">
+  <h1>L Chat</h1>
+  <p class="muted" id="status">Menghubungkan...</p>
+  <div class="avatar" id="homeAvatar"></div>
+  <h1 id="homeName"></h1>
+  <button class="wide" id="voiceBtn">Telepon suara</button>
+  <button class="wide" id="videoBtn">Video call</button>
+  <button class="wide" id="logout" style="margin-top:auto;background:#2a2a32">Ganti pengaturan</button>
+</div>
+
+<div class="screen" id="call">
+  <video id="remote" autoplay playsinline></video>
+  <h1 id="callName"></h1>
+  <p class="muted" id="callState"></p>
+  <div class="avatar" id="callAvatar"></div>
+  <video id="local" autoplay playsinline muted></video>
+  <div class="bar" id="incomingBar">
+    <button class="round red" id="reject">Tolak</button>
+    <button class="round green" id="accept">Terima</button>
+  </div>
+  <div class="bar" id="activeBar">
+    <button class="round" id="mute">Mic</button>
+    <button class="round" id="cam">Kamera</button>
+    <button class="round" id="flip">Balik</button>
+    <button class="round red" id="hang">Akhiri</button>
+  </div>
+</div>
+
+<div class="screen" id="missed">
+  <p class="muted" id="missedText">Tidak tersedia</p>
+  <div class="avatar" id="missedAvatar"></div>
+  <h1 id="missedName"></h1>
+  <div class="bar">
+    <button class="round white" id="cancel">Batal</button>
+    <button class="round green" id="again">Panggil lagi</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let cfg, peer, other, conn, media, stream, timer, ringer, clock;
+let state = 'idle', isVideo = false, facing = 'user', session = 0;
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+}
+function load() {
+  try { return JSON.parse(localStorage.getItem('lchat')); } catch (e) { return null; }
+}
+async function hash(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+}
+
+async function start() {
+  cfg = load();
+  if (!cfg) return show('login');
+  const room = await hash(cfg.code);
+  other = 'lchat-' + room + (cfg.slot === 'a' ? '-b' : '-a');
+  $('homeName').textContent = $('callName').textContent = $('missedName').textContent = cfg.friend;
+  ['homeAvatar', 'callAvatar', 'missedAvatar'].forEach(id => $(id).textContent = cfg.friend[0].toUpperCase());
+  show('home');
+  peer = new Peer('lchat-' + room + '-' + cfg.slot);
+  peer.on('open', () => $('status').textContent = 'Siap menerima panggilan');
+  peer.on('disconnected', () => {
+    $('status').textContent = 'Menyambung ulang...';
+    setTimeout(() => { if (peer && !peer.destroyed && peer.disconnected) peer.reconnect(); }, 3000);
+  });
+  peer.on('error', e => {
+    if (e.type === 'peer-unavailable') return unavailable('Tidak tersedia');
+    $('status').textContent = e.type === 'unavailable-id'
+      ? 'HP ini bentrok: cek pilihan HP 1 / HP 2, lalu buka ulang'
+      : 'Gangguan koneksi: ' + e.type;
+    if (state !== 'idle') unavailable('Koneksi gagal');
+  });
+  peer.on('connection', c => {
+    if (c.peer !== other || state !== 'idle') {
+      c.on('open', () => { c.send('busy'); setTimeout(() => c.close(), 500); });
+      return;
+    }
+    state = 'waiting';
+    bind(c);
+    timer = setTimeout(() => cleanup(), 40000);
+  });
+  peer.on('call', m => {
+    if (m.peer !== other || state !== 'waiting') return m.close();
+    media = m;
+    state = 'ringing';
+    isVideo = !!(m.metadata && m.metadata.video);
+    openCall(isVideo ? 'Video call masuk' : 'Telepon masuk', true);
+    ring();
+  });
+}
+
+function bind(c) {
+  conn = c;
+  c.on('data', d => {
+    if (c !== conn) return;
+    if (d === 'end') cleanup();
+    if (d === 'busy') unavailable('Sedang sibuk');
+  });
+  c.on('close', () => { if (c === conn) cleanup(); });
+}
+
+function openCall(text, incoming) {
+  $('callState').textContent = text;
+  $('call').classList.remove('video');
+  $('incomingBar').style.display = incoming ? 'flex' : 'none';
+  $('activeBar').style.display = incoming ? 'none' : 'flex';
+  $('cam').style.display = $('flip').style.display = isVideo ? '' : 'none';
+  $('mute').classList.remove('off');
+  $('cam').classList.remove('off');
+  show('call');
+}
+
+async function getMedia() {
+  const mine = session;
+  const s = await navigator.mediaDevices.getUserMedia({
+    audio: true, video: isVideo ? { facingMode: facing } : false
+  });
+  if (mine !== session) { s.getTracks().forEach(t => t.stop()); throw new Error('batal'); }
+  stream = s;
+  if (isVideo) { $('local').srcObject = s; $('local').style.display = 'block'; }
+}
+
+function watch(m) {
+  m.on('stream', remote => {
+    if (m !== media || state === 'active') return;
+    state = 'active';
+    clearTimeout(timer);
+    $('remote').srcObject = remote;
+    if (isVideo) $('call').classList.add('video');
+    let sec = 0;
+    $('callState').textContent = '00:00';
+    clock = setInterval(() => {
+      sec++;
+      $('callState').textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    }, 1000);
+  });
+  m.on('close', () => { if (m === media) cleanup(); });
+}
+
+async function call(video) {
+  if (state !== 'idle' || !peer || !peer.open) return;
+  state = 'calling';
+  isVideo = video;
+  openCall('Memanggil', false);
+  try { await getMedia(); }
+  catch (e) { if (e.message !== 'batal') unavailable('Izinkan mic dan kamera dulu'); return; }
+  const mine = session;
+  const c = peer.connect(other);
+  bind(c);
+  c.on('open', () => {
+    if (mine !== session) return;
+    media = peer.call(other, stream, { metadata: { video } });
+    watch(media);
+  });
+  timer = setTimeout(() => { hangup(); unavailable('Tidak dijawab'); }, 30000);
+}
+
+async function accept() {
+  if (state !== 'ringing') return;
+  state = 'connecting';
+  stopRing();
+  clearTimeout(timer);
+  openCall('Menyambungkan...', false);
+  try { await getMedia(); }
+  catch (e) { if (e.message !== 'batal') { hangup(); alert('Izinkan mic dan kamera dulu'); } return; }
+  watch(media);
+  media.answer(stream);
+  timer = setTimeout(() => { hangup(); unavailable('Koneksi gagal'); }, 20000);
+}
+
+function ring() {
+  const ctx = new AudioContext();
+  const beep = () => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 520; g.gain.value = 0.3;
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.8);
+    if (navigator.vibrate) navigator.vibrate(800);
+  };
+  beep();
+  ringer = { ctx, id: setInterval(beep, 2000) };
+}
+function stopRing() {
+  if (!ringer) return;
+  clearInterval(ringer.id);
+  ringer.ctx.close();
+  ringer = null;
+  if (navigator.vibrate) navigator.vibrate(0);
+}
+
+function cleanup(next) {
+  session++;
+  state = 'idle';
+  stopRing();
+  clearTimeout(timer);
+  clearInterval(clock);
+  const c = conn, m = media;
+  conn = media = null;
+  if (m) m.close();
+  if (c) setTimeout(() => c.close(), 500);
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+  $('remote').srcObject = $('local').srcObject = null;
+  $('local').style.display = 'none';
+  show(next || 'home');
+}
+function hangup() {
+  if (conn && conn.open) conn.send('end');
+  cleanup();
+}
+function unavailable(text) {
+  if (state === 'idle' && !$('call').classList.contains('on')) return;
+  $('missedText').textContent = text;
+  cleanup('missed');
+}
+
+document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => {
+  const code = $('code').value.trim(), me = $('me').value.trim(), friend = $('friend').value.trim();
+  if (code.length < 12 || !me || !friend) return alert('Isi semua. Kode minimal 12 karakter.');
+  cfg = { code, me, friend, slot: b.dataset.slot };
+  try { localStorage.setItem('lchat', JSON.stringify(cfg)); } catch (e) { return alert('Penyimpanan tidak bisa dipakai'); }
+  start();
+});
+$('logout').onclick = () => {
+  localStorage.removeItem('lchat');
+  if (peer) peer.destroy();
+  peer = null;
+  show('login');
+};
+$('voiceBtn').onclick = () => call(false);
+$('videoBtn').onclick = () => call(true);
+$('accept').onclick = accept;
+$('reject').onclick = hangup;
+$('hang').onclick = hangup;
+$('cancel').onclick = () => show('home');
+$('again').onclick = () => { show('home'); call(isVideo); };
+$('mute').onclick = () => {
+  if (!stream) return;
+  const t = stream.getAudioTracks()[0];
+  t.enabled = !t.enabled;
+  $('mute').classList.toggle('off', !t.enabled);
+};
+$('cam').onclick = () => {
+  const t = stream && stream.getVideoTracks()[0];
+  if (!t) return;
+  t.enabled = !t.enabled;
+  $('cam').classList.toggle('off', !t.enabled);
+};
+$('flip').onclick = async () => {
+  if (state !== 'active' || !stream) return;
+  const old = stream.getVideoTracks()[0];
+  const mine = session;
+  facing = facing === 'user' ? 'environment' : 'user';
+  old.stop();
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing } });
+    const track = s.getVideoTracks()[0];
+    if (mine !== session) return track.stop();
+    const sender = media.peerConnection.getSenders().find(x => x.track && x.track.kind === 'video');
+    await sender.replaceTrack(track);
+    stream.removeTrack(old);
+    stream.addTrack(track);
+    $('local').srcObject = stream;
+    $('local').style.transform = facing === 'user' ? 'scaleX(-1)' : 'none';
+  } catch (e) { alert('Kamera tidak bisa dibalik'); }
+};
+
+start();
+</script>
+</body>
+</html>
