@@ -89,8 +89,9 @@ lint/tmp/
 # Android Profiling
 *.hprof
 
-# Cordova plugins for Capacitor
-capacitor-cordova-android-plugins
+# Cordova plugins for Capacitor — NOTE: the generated stub project is committed
+# on purpose: settings.gradle includes it, and CI builds from a fresh checkout
+# where `cap sync` alone may not recreate it before Gradle configures.
 
 # Copied web assets
 app/src/main/assets/public

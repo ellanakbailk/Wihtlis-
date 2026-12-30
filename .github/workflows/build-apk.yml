@@ -47,7 +47,18 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon 2>&1 | tee /tmp/gradle-build.log
+
+      # Surface compiler/Gradle errors as step annotations (visible in the
+      # run summary even without downloading the full job log).
+      - name: Report Gradle errors
+        if: failure()
+        run: |
+          grep -E "^e: |error:|FAILED|What went wrong|Execution failed for task|Could not|not found|does not exist" -A 3 /tmp/gradle-build.log \
+            | head -n 160 \
+            | while IFS= read -r line; do echo "::error::$line"; done || true
 
       - name: Upload app-debug.apk
         uses: actions/upload-artifact@v4
