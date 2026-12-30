@@ -1,0 +1,10 @@
+node_modules/
+*.log
+
+# Local Firebase / signing material — never commit secrets
+google-services.json
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.local

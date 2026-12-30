@@ -1,0 +1,11 @@
+{
+  "appId": "com.wishlist.berdua",
+  "appName": "Wishlist Berdua",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

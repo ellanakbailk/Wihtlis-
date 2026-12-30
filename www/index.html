@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wishlist Berdua — Bucket List Berdua</title>
+<meta name="description" content="Wishlist berdua dari TikTok, Reels & Google Maps: Surprise Mode, Patungan tracker, dan pairing LDR via QR/kode 6 digit.">
+<meta name="theme-color" content="#FEFCFB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;0,700;1,600&family=PT+Sans:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="home">
+
+<div id="app" class="no-nav">
+  <div class="orb a" aria-hidden="true"></div>
+  <div class="orb b" aria-hidden="true"></div>
+
+  <!-- ============ HOME / SHARED FEED ============ -->
+  <section class="screen active" id="screen-home" aria-label="Bucket List Berdua">
+    <header class="topbar">
+      <button class="couple-head" id="homeCoupleHead" type="button" aria-label="Ruang Berdua">
+        <span class="avatars" id="homeAvatars"></span>
+        <span>
+          <span class="couple-name js-couple-names">Tania &amp; Dinda</span><br>
+          <span class="small muted" id="homeCounts">24 Wishlist • 9 Terwujud</span>
+        </span>
+      </button>
+      <button class="btn btn-secondary" id="btnInviteTop" type="button">
+        <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span> Invite / QR Pair
+      </button>
+    </header>
+
+    <div class="pad" style="padding-bottom:6px">
+      <h1 class="display">Bucket List Berdua</h1>
+      <p class="muted" style="margin:4px 0 10px;font-size:14px;line-height:20px">Semua link TikTok, Reels &amp; tempat kopi incaran kita minggu ini.</p>
+    </div>
+
+    <nav class="chip-row" id="catChips" aria-label="Kategori Wishlist">
+      <button class="chip" data-cat="all" aria-pressed="true" type="button">All</button>
+      <button class="chip" data-cat="kuliner" aria-pressed="false" type="button">Kuliner &amp; Cafe</button>
+      <button class="chip" data-cat="liburan" aria-pressed="false" type="button">Liburan</button>
+      <button class="chip" data-cat="barang" aria-pressed="false" type="button">Barang Impian</button>
+      <button class="chip" data-cat="kado" aria-pressed="false" type="button">Kado</button>
+    </nav>
+
+    <main class="grid" id="homeGrid" aria-live="polite"></main>
+    <div class="empty hidden" id="homeEmpty">
+      <span class="material-symbols-outlined" style="font-size:36px;color:var(--tertiary)" aria-hidden="true">favorite</span>
+      <p style="font-weight:700;margin:8px 0 4px">Belum ada di kategori ini</p>
+      <p class="small muted" style="margin:0 0 14px">Bagikan link dari TikTok, Instagram, atau Google Maps — kami yang merapikannya.</p>
+      <button class="btn btn-secondary" id="btnEmptyAdd" type="button"><span class="material-symbols-outlined" aria-hidden="true">add_link</span> Tambah dari Link</button>
+    </div>
+  </section>
+
+  <!-- ============ ADD / EDIT VIA SHARED LINK ============ -->
+  <section class="screen" id="screen-add" aria-label="Tambah dari Link">
+    <header class="topbar">
+      <button class="icon-btn" id="addBack" type="button" aria-label="Kembali"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+      <h2 class="display" id="addTitle" style="flex:1">Tambah dari Link</h2>
+      <span style="width:42px"></span>
+    </header>
+    <div class="pad">
+      <div class="field">
+        <label for="sharedLinkInput">Link yang Dibagikan</label>
+        <textarea class="input" id="sharedLinkInput" rows="3" inputmode="url" autocomplete="off"
+          placeholder="Tempel teks/link dari TikTok, Instagram, Google Maps, atau .mp4…"></textarea>
+        <div class="row wrap mt" style="margin-top:10px">
+          <button class="mini-btn" id="btnPaste" type="button" style="padding:9px 14px"><span class="material-symbols-outlined" aria-hidden="true">content_paste</span> Tempel</button>
+          <button class="mini-btn" id="btnExampleTiktok" type="button" style="padding:9px 14px"><span class="material-symbols-outlined" aria-hidden="true">smart_display</span> Contoh TikTok</button>
+          <button class="mini-btn" id="btnExampleMp4" type="button" style="padding:9px 14px"><span class="material-symbols-outlined" aria-hidden="true">movie</span> Contoh .mp4</button>
+          <button class="mini-btn" id="btnExampleMaps" type="button" style="padding:9px 14px"><span class="material-symbols-outlined" aria-hidden="true">location_on</span> Contoh Maps</button>
+        </div>
+      </div>
+
+      <div class="parsed-card hidden" id="parsedCard">
+        <div class="parsed-head">
+          <span class="row"><span class="material-symbols-outlined fill" aria-hidden="true">auto_awesome</span> Auto-Extracted</span>
+          <span class="auto-badge"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span> <span id="parsedPlatform">TikTok</span></span>
+        </div>
+        <div id="parsedTags"></div>
+        <p class="small" id="parsedHint" style="margin:10px 0 0"></p>
+      </div>
+
+      <form id="itemForm" novalidate>
+        <div class="field">
+          <label for="fTitle">Judul</label>
+          <input class="input" id="fTitle" type="text" autocomplete="off" placeholder="Nama wishlist…">
+        </div>
+        <div class="field">
+          <label>Kategori Terdeteksi</label>
+          <div class="cat-chips" id="fCats">
+            <button class="chip" type="button" data-cat-val="kuliner" aria-pressed="true">Kuliner &amp; Cafe</button>
+            <button class="chip" type="button" data-cat-val="liburan" aria-pressed="false">Liburan</button>
+            <button class="chip" type="button" data-cat-val="barang" aria-pressed="false">Barang Impian</button>
+            <button class="chip" type="button" data-cat-val="kado" aria-pressed="false">Kado</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fPrice">Estimasi Harga</label>
+          <input class="input num" id="fPrice" type="text" inputmode="text" autocomplete="off" placeholder="Rp 185.000">
+        </div>
+        <div class="field">
+          <label for="fLocation">Lokasi</label>
+          <input class="input" id="fLocation" type="text" autocomplete="off" placeholder="Contoh: Lembang, Bandung">
+        </div>
+        <div class="field">
+          <label for="fUrl">Link Sumber</label>
+          <input class="input" id="fUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://…">
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="t-title"><span class="material-symbols-outlined" aria-hidden="true">savings</span> Patungan / Split Goal</div>
+            <div class="t-desc">Nabung berdua untuk item ini — progres &amp; kontribusi tampil di tab Patungan.</div>
+          </div>
+          <button class="switch" id="tglPatungan" type="button" role="switch" aria-checked="false" aria-label="Patungan"></button>
+        </div>
+        <div class="field hidden" id="patunganTargetWrap">
+          <label for="fTarget">Target Patungan (Rp)</label>
+          <input class="input num" id="fTarget" type="text" autocomplete="off" placeholder="Rp 3.600.000">
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div class="t-title"><span class="material-symbols-outlined" aria-hidden="true">lock</span> Surprise Mode</div>
+            <div class="t-desc">Hide purchase status from partner — status “Sudah Dibeli” disembunyikan dari pembuat item.</div>
+          </div>
+          <button class="switch" id="tglSurprise" type="button" role="switch" aria-checked="false" aria-label="Surprise Mode"></button>
+        </div>
+
+        <div class="field">
+          <label for="fNote">Catatan Berdua</label>
+          <textarea class="input" id="fNote" rows="2" placeholder="Sabtu pagi jam 9 yuk ke sini…"></textarea>
+        </div>
+
+        <button class="btn btn-primary" id="btnSaveItem" type="submit">
+          <span class="material-symbols-outlined" aria-hidden="true">bookmark_add</span> Simpan ke Wishlist Berdua
+        </button>
+        <p class="small muted" style="text-align:center;margin:12px 0 0">Tips: di Android, pakai <b>Bagikan → Wishlist Berdua</b> dari TikTok/Instagram/Maps dan link langsung terisi di sini.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ ITEM DETAIL ============ -->
+  <section class="screen" id="screen-detail" aria-label="Detail Item">
+    <div id="detailContent"></div>
+  </section>
+
+  <!-- ============ PATUNGAN ============ -->
+  <section class="screen" id="screen-patungan" aria-label="Patungan Berdua">
+    <div id="patunganContent"></div>
+  </section>
+
+  <!-- ============ RUANG BERDUA / KITA ============ -->
+  <section class="screen" id="screen-kita" aria-label="Ruang Berdua">
+    <div id="kitaContent"></div>
+  </section>
+</div>
+
+<!-- Bottom navigation + FAB -->
+<nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama">
+  <button class="nav-item active" data-nav="home" type="button"><span class="material-symbols-outlined" aria-hidden="true">grid_view</span>Wishlist</button>
+  <button class="nav-item" data-nav="patungan" type="button"><span class="material-symbols-outlined" aria-hidden="true">savings</span>Patungan</button>
+  <button class="nav-item" data-nav="kita" type="button"><span class="material-symbols-outlined" aria-hidden="true">diversity_1</span>Kita</button>
+</nav>
+<button class="fab" id="fabAdd" type="button" aria-label="Tambah item dari link"><span class="material-symbols-outlined" style="font-size:28px" aria-hidden="true">add</span></button>
+
+<!-- ============ INVITE / QR PAIR MODAL ============ -->
+<div class="scrim" id="inviteModal" role="dialog" aria-modal="true" aria-label="Invite / QR Pair">
+  <div class="sheet">
+    <div class="row spread mb">
+      <div class="row" id="inviteAvatars"></div>
+      <div><div style="font-weight:700">Bucket List Berdua</div><div class="small muted">Ruang bersama • live sync</div></div>
+      <button class="icon-btn" id="btnCloseInvite" type="button" aria-label="Tutup"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+
+    <div class="row" style="gap:10px;align-items:flex-start">
+      <span class="material-symbols-outlined" style="color:var(--primary);font-size:30px" aria-hidden="true">person_add</span>
+      <div>
+        <h2 class="display" style="font-size:20px">Ajak Partner atau Bestie</h2>
+        <p class="small muted" style="margin:4px 0 0">Scan QR code ini atau bagikan kode pairing supaya wishlist &amp; patungan kalian langsung terhubung. (LDR? Tinggal kirim link-nya — tidak perlu bertemu.)</p>
+      </div>
+    </div>
+
+    <div class="qr-box mt" id="qrBox" aria-label="QR undangan"></div>
+    <p class="small muted" style="text-align:center;margin:8px 0 0">QR berisi Magic Invite Link ruang ini.</p>
+
+    <div class="field mt">
+      <label>Kode Pairing (6 digit)</label>
+      <div class="code-view">
+        <span class="code6 num" id="pairCodeView">849215</span>
+        <button class="btn btn-secondary" id="btnCopyCode" type="button"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span> Salin Kode</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="magicLinkInput">Magic Invite Link</label>
+      <div class="input-row">
+        <input class="input" id="magicLinkInput" type="text" readonly>
+        <button class="mini-btn" id="btnCopyLink" type="button"><span class="material-symbols-outlined" aria-hidden="true">link</span> Salin</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btnShareInvite" type="button"><span class="material-symbols-outlined" aria-hidden="true">share</span> Bagikan Link Undangan</button>
+
+    <div class="field mt">
+      <label>Scan QR Partner</label>
+      <div class="row wrap">
+        <button class="btn btn-ghost" id="btnScanCamera" type="button"><span class="material-symbols-outlined" aria-hidden="true">qr_code_scanner</span> Scan Kamera</button>
+        <button class="btn btn-ghost" id="btnScanGallery" type="button"><span class="material-symbols-outlined" aria-hidden="true">photo_library</span> Dari Galeri</button>
+        <input type="file" id="galleryInput" accept="image/*" class="hidden">
+      </div>
+      <div id="scanWrap" class="hidden mt">
+        <video id="scanVideo" class="scan-video" playsinline muted></video>
+        <div class="row spread mt">
+          <span class="small muted" id="scanStatus">Arahkan kamera ke QR partner…</span>
+          <button class="btn btn-secondary" id="btnStopScan" type="button">Berhenti</button>
+        </div>
+      </div>
+      <p class="small muted" id="galleryStatus" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="field">
+      <label for="joinCodeInput">Punya kode dari partner?</label>
+      <div class="input-row">
+        <input class="input num" id="joinCodeInput" type="text" inputmode="numeric" maxlength="8" placeholder="849215" style="letter-spacing:3px;text-align:center;font-weight:700">
+        <button class="mini-btn" id="btnJoinCode" type="button"><span class="material-symbols-outlined" aria-hidden="true">login</span> Gabung Ruang</button>
+      </div>
+    </div>
+    <p class="small muted" style="text-align:center;margin:6px 0 0">Mode sinkron saat ini: <b id="syncModeLabel">Lokal (perangkat ini)</b></p>
+  </div>
+</div>
+
+<!-- ============ CATAT TABUNGAN SHEET ============ -->
+<div class="scrim" id="contribModal" role="dialog" aria-modal="true" aria-label="Catat Tabungan">
+  <div class="sheet">
+    <div class="row spread mb">
+      <h2 class="display" style="font-size:22px">Catat Tabungan</h2>
+      <button class="icon-btn" id="btnCloseContrib" type="button" aria-label="Tutup"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+    <div class="field">
+      <label for="cItemSelect">Untuk wishlist</label>
+      <select class="input" id="cItemSelect"></select>
+    </div>
+    <div class="field">
+      <label>Yang menabung</label>
+      <div class="seg" id="cWho">
+        <button type="button" data-who="tania" aria-pressed="true">Tania</button>
+        <button type="button" data-who="dinda" aria-pressed="false">Dinda</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cAmount">Nominal (Rp)</label>
+      <input class="input num" id="cAmount" type="text" inputmode="text" placeholder="Rp 100.000">
+      <div class="row wrap" style="margin-top:8px">
+        <button class="chip" type="button" data-amt="50000">+50 rb</button>
+        <button class="chip" type="button" data-amt="100000">+100 rb</button>
+        <button class="chip" type="button" data-amt="250000">+250 rb</button>
+        <button class="chip" type="button" data-amt="500000">+500 rb</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cNote">Catatan (opsional)</label>
+      <input class="input" id="cNote" type="text" placeholder="Gajian bulan ini">
+    </div>
+    <button class="btn btn-primary" id="btnSaveContrib" type="button"><span class="material-symbols-outlined fill" aria-hidden="true">add_circle</span> + Catat Tabungan</button>
+  </div>
+</div>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="scrim" id="confirmModal" role="dialog" aria-modal="true" aria-label="Konfirmasi">
+  <div class="sheet" style="max-width:360px">
+    <p id="confirmText" style="font-weight:700;line-height:22px;margin:4px 0 18px"></p>
+    <div class="row">
+      <button class="btn btn-ghost" id="btnConfirmNo" type="button" style="flex:1;justify-content:center;padding:13px">Batal</button>
+      <button class="btn" id="btnConfirmYes" type="button" style="flex:1;justify-content:center;padding:13px;background:var(--error);color:#fff">Ya, hapus</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-wrap" aria-live="polite"></div>
+
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="parser.js"></script>
+<script src="images.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
