@@ -26,15 +26,20 @@ jobs:
           java-version: '17'
 
       # GitHub's ubuntu runners ship the Android SDK at $ANDROID_HOME;
-      # install exactly what Capacitor 7 (compileSdk 35) needs via sdkmanager
-      # instead of depending on a third-party setup action.
-      - name: Set up Android SDK 35
+      # install exactly what the Capacitor template needs (compileSdk 34)
+      # via sdkmanager instead of depending on a third-party setup action.
+      # NOTE: Capacitor is pinned to 6.2.1 (see package.json) because every
+      # Capacitor 7.x release compiles its Android library with
+      # `sourceCompatibility VERSION_21` — under JDK 17 that fails with
+      # "invalid source release: 21". 6.2.1 targets Java 17, matching the
+      # JDK 17 setup above. To upgrade Capacitor, bump both together.
+      - name: Set up Android SDK 34
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           echo "ANDROID_HOME=$ANDROID_HOME"
           ls "$ANDROID_HOME/platforms" || true
           yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Install web dependencies
         run: npm ci

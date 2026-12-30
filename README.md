@@ -2,7 +2,9 @@
 
 Shared wishlist for two — save TikTok / Instagram Reels / Google Maps links, turn them into coffee dates, glamping trips, and surprises, and save up together with **Patungan**.
 
-Built from the Google Stitch export in [`stitch-export/`](stitch-export/) (design system: [`docs/duaan_design_system.md`](docs/duaan_design_system.md)) as an offline-capable single-page app in [`www/`](www/), wrapped with **Capacitor 7** (`com.wishlist.berdua`) into an Android app.
+Built from the Google Stitch export in [`stitch-export/`](stitch-export/) (design system: [`docs/duaan_design_system.md`](docs/duaan_design_system.md)) as an offline-capable single-page app in [`www/`](www/), wrapped with **Capacitor** (`com.wishlist.berdua`) into an Android app.
+
+> **Version note:** Capacitor is pinned to **6.2.1** in `package.json`. Every Capacitor 7.x release builds its Android library with Java 21 (`sourceCompatibility VERSION_21`), which fails on the JDK 17 toolchain used by CI (`invalid source release: 21`, verified). 6.2.1 is the last Java-17 line and its bridge/plugin APIs used here (`BridgeActivity.registerPlugin`, `Plugin`, `notifyListeners`, …) are identical. To move to Capacitor 7/8 later, switch CI to JDK 21 in the same commit.
 
 ## ✨ Features
 
