@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duaan — Split Goal Patungan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'aurora-blush': '#FADCD5',
+        'aurora-peach': '#FDE8D7',
+        'success': '#2E7D4F',
+        'on-success': '#FFFFFF',
+        'warning': '#B86E14',
+        'on-warning': '#171717',
+        'light-primary': '#A4483B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFAC9F',
+        'light-on-primary-container': '#6F2118',
+        'light-secondary': '#955238',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCE',
+        'light-on-secondary-container': '#7F4028',
+        'light-tertiary': '#3D6F4D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BEF5CA',
+        'light-on-tertiary-container': '#2D5F3E',
+        'light-error': '#B3374E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#F76A80',
+        'light-on-error-container': '#68001F',
+        'light-background': '#FEFCFB',
+        'light-on-background': '#393834',
+        'light-surface': '#FEFCFB',
+        'light-surface-dim': '#E5E2DB',
+        'light-surface-bright': '#FEFCFB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FDF9F5',
+        'light-surface-container': '#F7F3EE',
+        'light-surface-container-high': '#F1EDE8',
+        'light-surface-container-highest': '#EBE8E2',
+        'light-on-surface': '#393834',
+        'light-surface-variant': '#EBE8E2',
+        'light-on-surface-variant': '#666460',
+        'light-outline': '#82807B',
+        'light-outline-variant': '#BCB9B3',
+        'light-inverse-surface': '#0E0E0D',
+        'light-inverse-on-surface': '#9F9C9A',
+        'light-inverse-primary': '#FF8E7E',
+        'dark-primary': '#F79F92',
+        'dark-on-primary': '#5C221A',
+        'dark-primary-container': '#73342B',
+        'dark-on-primary-container': '#FFC2B8',
+        'dark-secondary': '#FFB59A',
+        'dark-on-secondary': '#693018',
+        'dark-secondary-container': '#471602',
+        'dark-on-secondary-container': '#E09072',
+        'dark-tertiary': '#DDFFE2',
+        'dark-on-tertiary': '#366746',
+        'dark-tertiary-container': '#BEF5CA',
+        'dark-on-tertiary-container': '#2D5F3E',
+        'dark-error': '#FD6F85',
+        'dark-on-error': '#490013',
+        'dark-error-container': '#8A1632',
+        'dark-on-error-container': '#FF97A3',
+        'dark-background': '#0E0E0D',
+        'dark-on-background': '#E8E5DD',
+        'dark-surface': '#0E0E0D',
+        'dark-surface-dim': '#0E0E0D',
+        'dark-surface-bright': '#2D2C28',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#141311',
+        'dark-surface-container': '#1A1A17',
+        'dark-surface-container-high': '#20201D',
+        'dark-surface-container-highest': '#262622',
+        'dark-on-surface': '#E8E5DD',
+        'dark-surface-variant': '#262622',
+        'dark-on-surface-variant': '#ADABA4',
+        'dark-outline': '#77756F',
+        'dark-outline-variant': '#494842',
+        'dark-inverse-surface': '#FDF9F6',
+        'dark-inverse-on-surface': '#565553',
+        'dark-inverse-primary': '#914B41',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface overflow-x-hidden pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Subtle Aurora Orb -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-10 -left-10 w-52 h-52 rounded-full bg-aurora-blush opacity-60 blur-3xl"></div>
+
+    <!-- Top Header -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface">Patungan Berdua</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Nabung bareng buat wishlist impian</p>
+      </div>
+      <div class="flex items-center -space-x-2">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcLntqrgqERTMMpar56JkUp4hNTifYn5PgD6sJUmCKOaoyofvtXqBktJRu_NHs4dExKeuhFLdukw0T4EHiDA9_pXy0ADTD-JpgWIfip1fPOjS6O-CfB-40Pp6c23WpZxnjKuLUYw141TjD6pjTvSD4SiSV-_AyD5UWxrcA3Yam4zRfHaRfi0iqfnaHHuwQ_Sw-acbzYdf0FwxUl3yhIOvGRI6p-qHUoySC7NvFKW1t0sPfDnNA" alt="Tania" class="w-9 h-9 rounded-full ring-2 ring-light-surface object-cover">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG0tTs2lnpXK7-1uQNgGzt8tXMt1eMlR40pN5_1N3bp4mQuVcADmQHDpumQ8dpFJL2V5-pyktRV1epDLVmAnZNjSD_BmJIY1rpjmpkPp4l0v-EoL-pMIYFZVjTygWkz7bKEnSF6w--swVDXNYifZoTSgZFIa0iPtarnzKpfn-9SJkayW-Tl2Vmm-Jo_lTRGED6i3efK82ZnoWnYJzdBxZ1CMaa_JoRq2cCuCv1_XRAM5_avv4" alt="Dinda" class="w-9 h-9 rounded-full ring-2 ring-light-surface object-cover">
+      </div>
+    </header>
+
+    <main class="relative z-10 px-page-margin flex flex-col gap-gutter-lg">
+      <!-- Primary Active Patungan Goal Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-dashed border-light-outline-variant rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7ARGkRoC6uY1iyjG0uXAiBjReL5eA9LgotNE2aHzwwRvEy9_RyMG6MW8OZDDwDYUL8Ua-r9zv37YcvsrUSpGEfJ_77fr9Pp9qTNuRsj5jDNdZCRcLnHQXV9KEo1s4z9bY1mGNvDoDbAjKirfxmSGs0ID65Pq1RDmeN-c7BDpG9gldZXfJp0J1rmvgrjnXmjbzk4ER2Ycwzk7zizlFW4bUSiyF6Qsid6UkoMklwc6H5fpjBM5OrSlHLJYwXTnVw9xS" alt="Kintamani Glamping Escape" class="w-16 h-16 rounded-md object-cover shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="self-start inline-flex items-center bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm" data-design-text-token="label-sm">
+              Target Maret 2027
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-snug">Kintamani Glamping Escape</h2>
+          </div>
+        </div>
+
+        <!-- Circular Progress Ring + Total Target vs Saved -->
+        <div class="flex items-center gap-gutter-lg bg-light-surface-container-lowest rounded-lg p-gutter-md">
+          <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+            <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="10" class="text-light-surface-container-highest"></circle>
+              <circle id="ring-progress" cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="100.48" class="text-light-tertiary"></circle>
+            </svg>
+            <span id="ring-pct" data-design-text-token="title-lg" class="absolute font-title text-title-lg text-light-on-surface tabular-nums">60%</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Terkumpul</span>
+            <span id="saved-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">Rp 2.160.000</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">dari target Rp 3.600.000</span>
+          </div>
+        </div>
+
+        <!-- Individual Contributions Breakdown -->
+        <div class="flex flex-col gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kontribusi Masing-masing</span>
+
+          <!-- Partner A: Tania -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcLntqrgqERTMMpar56JkUp4hNTifYn5PgD6sJUmCKOaoyofvtXqBktJRu_NHs4dExKeuhFLdukw0T4EHiDA9_pXy0ADTD-JpgWIfip1fPOjS6O-CfB-40Pp6c23WpZxnjKuLUYw141TjD6pjTvSD4SiSV-_AyD5UWxrcA3Yam4zRfHaRfi0iqfnaHHuwQ_Sw-acbzYdf0FwxUl3yhIOvGRI6p-qHUoySC7NvFKW1t0sPfDnNA" alt="Tania" class="w-7 h-7 rounded-full object-cover">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tania</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp 1.200.000</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="w-2/3 h-full rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+
+          <!-- Partner B: Dinda -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCG0tTs2lnpXK7-1uQNgGzt8tXMt1eMlR40pN5_1N3bp4mQuVcADmQHDpumQ8dpFJL2V5-pyktRV1epDLVmAnZNjSD_BmJIY1rpjmpkPp4l0v-EoL-pMIYFZVjTygWkz7bKEnSF6w--swVDXNYifZoTSgZFIa0iPtarnzKpfn-9SJkayW-Tl2Vmm-Jo_lTRGED6i3efK82ZnoWnYJzdBxZ1CMaa_JoRq2cCuCv1_XRAM5_avv4" alt="Dinda" class="w-7 h-7 rounded-full object-cover">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Dinda</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">Rp 960.000</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="w-1/2 h-full rounded-full bg-light-tertiary"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-xs">
+          <button id="add-saving-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md rounded-full font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">+ Catat Tabungan</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Secondary Big-Ticket Shared Wish -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-dashed border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwzg53dBXVX5Pp5cUpbdmx_YD7XC1XqmUeT17bfHQypcRaaajlZ7lO_RNUsAm3ZrnK-lL_cXTuttnEX_amEWulD0glz2yCVIWEsD7WN42yZD0ypsHjfY2vGIoxwCqK7miHaGIWzez8lY9_j6M2myED1Fckzt3DHywB-XHWZziQeiucq6Rleoh1704ImMgWdwSXu4FeoudsIjHBpaSWlYqiCnH8JwPTKVTg3XQtqIoLZ6sa0sKVuzUZYBo" alt="Sony ZV-E10 Vlogging Kit" class="w-14 h-14 rounded-md object-cover shrink-0">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Sony ZV-E10 Vlogging Kit</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Rp 4.275.000 / Rp 9.500.000</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-tertiary tabular-nums shrink-0">45%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+          <div class="w-[45%] h-full rounded-full bg-light-tertiary"></div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Floating Bottom Capsule Nav (Shared Shell) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-full max-w-[390px] px-page-margin flex items-center justify-between gap-gutter-sm">
+      <nav aria-label="Navigasi Utama" class="flex-1 min-w-0 bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-xs py-gutter-xs shadow-lg flex items-center justify-around">
+        <a href="#home" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant px-gutter-sm py-gutter-sm rounded-full font-label text-label-md hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-md">Wishlist</span>
+        </a>
+        <a href="#patungan" aria-current="page" class="inline-flex items-center gap-gutter-xs bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-sm rounded-full font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">savings</span>
+          <span data-design-text-token="label-md">Patungan</span>
+        </a>
+        <a href="#kita" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant px-gutter-sm py-gutter-sm rounded-full font-label text-label-md hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">diversity_1</span>
+          <span data-design-text-token="label-md">Kita</span>
+        </a>
+      </nav>
+
+      <button data-component-id="button-fab" data-component-type="button" data-component-variant="icon" type="button" aria-label="Tambah Wishlist atau Tempel Link" class="w-14 h-14 shrink-0 rounded-full bg-light-primary text-light-on-primary shadow-lg flex items-center justify-center transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </button>
+    </div>
+  </div>
+
+
+
+</body></html>
